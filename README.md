@@ -1,87 +1,56 @@
-**Restaurant Reviews Sentiment Analysis**
+# Restaurant Review Sentiment Analysis
 
-A machine learning project for classifying customer reviews as positive or negative using Natural Language Processing (NLP).
+Classifies restaurant reviews as **positive** or **negative** with a Bag-of-Words + Naive Bayes NLP pipeline, then uses the saved model to score a fresh batch of unseen reviews — the kind of signal a restaurant can use to track customer satisfaction.
 
-**Project Overview**
+![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Naive%20Bayes-F7931E?logo=scikitlearn&logoColor=white)
+![NLTK](https://img.shields.io/badge/NLTK-stopwords%20%7C%20stemming-154F5B)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 
-This project develops a sentiment classification model for restaurant reviews. It helps businesses understand customer feedback and take necessary actions to improve their services.
+## Pipeline
 
-The model is trained on historic restaurant reviews and used to predict sentiment for a fresh dataset of reviews.
+```text
+historic reviews (900 labelled) ─> clean text ─> Bag of Words (1,420 features) ─> Gaussian Naive Bayes ─> saved model
+fresh reviews (100 unlabelled) ─> same cleaning ─> saved BoW ─> saved classifier ─> predicted sentiments (.tsv)
+```
 
+1. **Cleaning** – keep letters only, lower-case, remove English stop words (keeping *not*, which flips sentiment) and apply Porter stemming.
+2. **Features** – `CountVectorizer(max_features=1420)` turns each review into a word-count vector.
+3. **Model** – Gaussian Naive Bayes trained on an 80/20 split.
+4. **Persistence** – the vectoriser (`pickle`) and classifier (`joblib`) are saved so the predictor notebook can reuse them without retraining.
 
+## Results
 
+| Metric | Value |
+|---|---|
+| Test accuracy | **72.8 %** |
+| Confusion matrix (test, 180 reviews) | TN 67 · FP 11 · FN 38 · TP 64 |
 
-**Machine Learning Techniques Used**
+The model is cautious with positives (38 false negatives). Multinomial/Bernoulli Naive Bayes, logistic regression or TF-IDF features are natural next experiments.
 
-Text Preprocessing (removing numbers, special characters, stopwords)
-Feature Extraction using Bag of Words (BoW)
-Naïve Bayes Classifier for sentiment classification
-Performance Evaluation using accuracy score
-Model Deployment using .pkl files for prediction
+## Files
 
+| File | Purpose |
+|---|---|
+| `a1_RestaurantReviews_HistoricDump.tsv` | 900 labelled reviews used for training |
+| `a2_RestaurantReviews_FreshDump.tsv` | 100 new reviews to score |
+| `b1_Sentiment_Analysis_Model.ipynb` | Cleaning, feature extraction, training and evaluation |
+| `b2_Sentiment_Predictor.ipynb` | Loads the saved model and predicts the fresh reviews |
+| `c1_BoW_Sentiment_Model.pkl` | Saved Bag-of-Words vectoriser |
+| `c2_Classifier_Sentiment_Model` | Saved Naive Bayes classifier |
+| `c3_Predicted_Sentiments_Fresh_Dump.tsv` | Fresh reviews with predicted labels (1 = positive, 0 = negative) |
 
-**Project Files & Explanation**
+## Run it
 
-1. Datasets
-📂 a1_RestaurantReviews_HistoricDump.tsv
+```bash
+git clone https://github.com/SumitDendage/Sentiment_Analysis.git
+cd Sentiment_Analysis
+pip install numpy pandas scikit-learn nltk joblib jupyter
+jupyter notebook
+```
 
-Contains historic restaurant reviews.
-Used for training the sentiment classification model.
+The notebooks were written for Google Colab and start by mounting Google Drive. Running locally, skip those cells — the data files are already in the repository folder.
 
-📂 a2_RestaurantReviews_FreshDump.tsv
+## Author
 
-Contains 100 new restaurant reviews.
-The trained model predicts sentiment for these reviews.
-
-📂 c3_Predicted_Sentiments_Fresh_Dump.tsv
-
-Stores predicted sentiment labels (positive/negative) for fresh reviews.
-Helps businesses analyze customer feedback trends.
-
-2.** Jupyter Notebooks**
-
-
-📒 b1_Sentiment_Analysis_Model.ipynb
-
-Main notebook for model training.
-Steps included:
-Data cleaning and preprocessing
-Converting text into numerical features using BoW
-Training the Naïve Bayes classifier
-Evaluating model performance
-
-📒 b2_Sentiment_Predictor.ipynb
-
-Notebook for predicting sentiment on new reviews.
-Loads trained model and predicts sentiments for a2_RestaurantReviews_FreshDump.tsv.
-Saves predictions in c3_Predicted_Sentiments_Fresh_Dump.tsv.
-3. Machine Learning Models
-
-📁 c1_BoW_Sentiment_Model.pkl
-
-Vectorizer model (Bag of Words).
-Converts text reviews into numerical vectors for classification.
-
-📁 c2_Classifier_Sentiment_Model
-
-Trained Naïve Bayes model used for prediction.
-Classifies reviews as positive (1) or negative (0).
-
-4. Business Presentation
-📄 d_Business_Deck_Sentiment_Analysis.pdf
-
-Final report for business stakeholders.
-Contains:
-Model performance summary
-Insights from sentiment predictions
-Key business action points
-
-
-
-The predicted results will be saved in c3_Predicted_Sentiments_Fresh_Dump.tsv.
-
-
-**Results**
-
-Model Accuracy: 72.8%
-
+**Sumit Dendage** · [GitHub](https://github.com/SumitDendage) · [LinkedIn](https://www.linkedin.com/in/sumit-dendage-636a50201) · [Medium](https://dendagesumitbalkrishna123.medium.com)
