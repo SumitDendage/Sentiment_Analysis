@@ -3,13 +3,13 @@
 Classifies restaurant reviews as **positive** or **negative** with a Bag-of-Words + Naive Bayes NLP pipeline, then uses the saved model to score a fresh batch of unseen reviews — the kind of signal a restaurant can use to track customer satisfaction.
 
 <!-- live:start -->
-[![Live demo](https://img.shields.io/badge/Live%20demo-sumitdendage--sentiment--analysis.netlify.app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://sumitdendage-sentiment-analysis.netlify.app)
+[![Live demo](https://img.shields.io/badge/Live%20demo-sumitdendage--projects.netlify.app%2Fsentiment--analysis-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://sumitdendage-projects.netlify.app/sentiment-analysis/)
 [![CI](https://github.com/SumitDendage/Sentiment_Analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/SumitDendage/Sentiment_Analysis/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Live demo: [sumitdendage-sentiment-analysis.netlify.app](https://sumitdendage-sentiment-analysis.netlify.app)**
+**Live demo: [sumitdendage-projects.netlify.app/sentiment-analysis](https://sumitdendage-projects.netlify.app/sentiment-analysis/)**
 
-[![Screenshot of the live site](docs/screenshot.jpg)](https://sumitdendage-sentiment-analysis.netlify.app)
+[![Screenshot of the live site](docs/screenshot.jpg)](https://sumitdendage-projects.netlify.app/sentiment-analysis/)
 <!-- live:end -->
 
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
