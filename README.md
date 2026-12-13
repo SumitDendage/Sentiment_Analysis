@@ -2,6 +2,16 @@
 
 Classifies restaurant reviews as **positive** or **negative** with a Bag-of-Words + Naive Bayes NLP pipeline, then uses the saved model to score a fresh batch of unseen reviews — the kind of signal a restaurant can use to track customer satisfaction.
 
+<!-- live:start -->
+[![Live demo](https://img.shields.io/badge/Live%20demo-sumitdendage--sentiment--analysis.netlify.app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://sumitdendage-sentiment-analysis.netlify.app)
+[![CI](https://github.com/SumitDendage/Sentiment_Analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/SumitDendage/Sentiment_Analysis/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Live demo: [sumitdendage-sentiment-analysis.netlify.app](https://sumitdendage-sentiment-analysis.netlify.app)**
+
+[![Screenshot of the live site](docs/screenshot.jpg)](https://sumitdendage-sentiment-analysis.netlify.app)
+<!-- live:end -->
+
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-Naive%20Bayes-F7931E?logo=scikitlearn&logoColor=white)
 ![NLTK](https://img.shields.io/badge/NLTK-stopwords%20%7C%20stemming-154F5B)
@@ -39,6 +49,19 @@ The model is cautious with positives (38 false negatives). Multinomial/Bernoulli
 | `c1_BoW_Sentiment_Model.pkl` | Saved Bag-of-Words vectoriser |
 | `c2_Classifier_Sentiment_Model` | Saved Naive Bayes classifier |
 | `c3_Predicted_Sentiments_Fresh_Dump.tsv` | Fresh reviews with predicted labels (1 = positive, 0 = negative) |
+
+## In-browser demo
+
+`demo/` holds a JavaScript port of the trained model that powers the live demo page:
+
+| File | Purpose |
+|---|---|
+| `demo/export_model.py` | Exports the saved vectoriser and classifier to `demo/model.json` (run from the repo root after retraining) |
+| `demo/sentiment.js` | Porter stemmer (NLTK mode) and Gaussian Naive Bayes scoring, no dependencies |
+| `demo/demo.html` | The demo widget shown on the live page |
+| `demo/sentiment.test.mjs` | Checks the port against the 100 saved predictions in `c3_Predicted_Sentiments_Fresh_Dump.tsv` |
+
+The port gives the same label as scikit-learn on all 1,000 reviews in the repository. Run the check with `node --test demo/sentiment.test.mjs`.
 
 ## Run it
 

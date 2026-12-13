@@ -1,0 +1,53 @@
+<h2>Live demo</h2>
+<p class="lead">This is the trained model running in your browser. The page uses the notebook's saved vocabulary (1,420 stems) and Gaussian Naive Bayes parameters, and cleans text the same way: letters only, stop words removed (except <em>not</em>), then Porter stemming. On all 1,000 reviews in the repo it gives the same answer as the scikit-learn model.</p>
+<div class="demo demo-grid">
+  <div>
+    <label for="review">Write a restaurant review
+      <textarea id="review" maxlength="2000">The pasta was fresh and the staff were really friendly.</textarea>
+    </label>
+    <div class="chips" aria-label="Examples">
+      <button class="chip" type="button">Loved the atmosphere, will come back</button>
+      <button class="chip" type="button">The food was cold and the service slow</button>
+      <button class="chip" type="button">Not worth the price</button>
+      <button class="chip" type="button">Great burgers and friendly staff</button>
+    </div>
+    <button class="btn ghost" type="button" id="fresh">Score a random review from the fresh dump</button>
+  </div>
+  <div class="result" aria-live="polite">
+    <span class="muted">Predicted sentiment</span>
+    <div class="big" id="label">…</div>
+    <div class="meter" role="img" id="meter-wrap" aria-label="Positive probability"><i id="meter" style="width:0"></i></div>
+    <p class="muted" id="prob"></p>
+    <p class="muted" style="margin-bottom:4px">Stems the model knows</p>
+    <div class="chips" id="stems"></div>
+    <p class="muted small">Naive Bayes is very confident by design, so expect probabilities close to 0 or 100 %. The test-set accuracy is 72.8 %, so some predictions will be wrong.</p>
+  </div>
+</div>
+<script src="sentiment.js"></script>
+<script>
+(async () => {
+  const [model, fresh] = await Promise.all([
+    fetch('model.json').then((r) => r.json()).then(SentimentModel.createModel),
+    fetch('fresh.json').then((r) => r.json()),
+  ]);
+  const $ = (id) => document.getElementById(id);
+  const box = $('review');
+  function run() {
+    const text = box.value.trim();
+    if (!text) { $('label').textContent = '…'; $('prob').textContent = ''; $('stems').replaceChildren(); $('meter').style.width = 0; return; }
+    const r = model.analyse(text);
+    const p = Math.round(r.probPositive * 1000) / 10;
+    $('label').textContent = r.label === 1 ? 'Positive' : 'Negative';
+    $('label').className = 'big ' + (r.label === 1 ? 'pos' : 'neg');
+    $('meter').style.width = p + '%';
+    $('meter-wrap').setAttribute('aria-label', 'Positive probability ' + p + '%');
+    $('prob').textContent = 'Positive probability: ' + p.toFixed(1) + ' %';
+    const chips = [...new Set(r.known)].map((s) => Object.assign(document.createElement('span'), { className: 'chip', textContent: s }));
+    $('stems').replaceChildren(...(chips.length ? chips : [Object.assign(document.createElement('span'), { className: 'muted', textContent: 'None. With no known words the model falls back to its prior.' })]));
+  }
+  box.addEventListener('input', run);
+  document.querySelectorAll('.demo .chips .chip').forEach((b) => b.addEventListener('click', () => { box.value = b.textContent; run(); }));
+  $('fresh').addEventListener('click', () => { box.value = fresh[Math.floor(Math.random() * fresh.length)][0]; run(); });
+  run();
+})();
+</script>
